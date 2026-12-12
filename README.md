@@ -11,6 +11,7 @@ A lightweight, offline-friendly whiteboard and notebook for drawing, planning, a
 - Start with 42 editable page templates or add 48 reusable blocks to a canvas.
 - Browse 180 original icons in nine selectable packs: Desktop & devices, Feelings, CCNA networking, Programming, Human poses, Cars & transport, People & roles, Apps & files, and Effects.
 - Select several icons at once, add editable labels, and connect them in selection order.
+- Switch the interface between English and বাংলা; the choice is remembered on this device. Canvas text remains editable in either language.
 - Search in English or Bengali; keep favorite and recently used icons.
 - Undo and redo edits, arrange connected objects, and export boards for sharing or printing.
 
@@ -79,6 +80,7 @@ Browser regressions (requires Python Playwright and Chromium):
 python tests/quick_check.py
 python tests/library_check.py
 python tests/icon_check.py
+python tests/language_check.py
 python tests/branding_check.py
 ```
 
