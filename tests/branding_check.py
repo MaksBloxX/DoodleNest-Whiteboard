@@ -23,5 +23,5 @@ with sync_playwright() as pw:
 html = (ROOT / "website/index.html").read_text()
 assert "DoodleNest Whiteboard — Draw, plan & take notes" in html
 assert "github.com/MaksBloxX/DoodleNest-Whiteboard/issues/new" in html
-assert (ROOT / "GITHUB-SETUP.md").exists()
+assert "Suggested topics" in (ROOT / "README.md").read_text()
 print("DoodleNest brand and GitHub issue reporting link passed.")

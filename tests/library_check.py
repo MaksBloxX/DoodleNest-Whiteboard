@@ -1,4 +1,4 @@
-"""Check Inkflow's offline library, editable copies, imports and phone layout.
+"""Check DoodleNest's offline library, editable copies, imports and phone layout.
 
 Run `npm run build` then `python tests/library_check.py` with Playwright Chromium.
 This test uses a new profile. It does not access any user's stored notebooks.
@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright
 
-APP = (Path(__file__).resolve().parents[1] / 'Inkflow.html').as_uri()
+APP = (Path(__file__).resolve().parents[1] / 'DoodleNest-Whiteboard.html').as_uri()
 KEY = 'inkflow.notebook.v1'
 
 
@@ -185,7 +185,7 @@ def check_preview(browser):
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.set_content('<iframe width="1120" height="745" sandbox="allow-scripts"></iframe>')
-    html = (Path(__file__).resolve().parents[1] / 'Inkflow.html').read_text(encoding='utf-8')
+    html = (Path(__file__).resolve().parents[1] / 'DoodleNest-Whiteboard.html').read_text(encoding='utf-8')
     page.evaluate('text => document.querySelector("iframe").srcdoc = text', html)
     frame = page.frame_locator('iframe')
     lib = frame.locator('.library')

@@ -11,7 +11,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     page.set_default_timeout(5000)
     errors = []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
-    page.goto((Path(__file__).resolve().parents[1] / 'Inkflow.html').as_uri())
+    page.goto((Path(__file__).resolve().parents[1] / 'DoodleNest-Whiteboard.html').as_uri())
 
     def click(name):
         page.get_by_role('button', name=name, exact=True).first.click()

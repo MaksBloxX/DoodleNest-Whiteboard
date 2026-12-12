@@ -38,8 +38,6 @@ const html = text("dist/index.html").replace(
 );
 writeFileSync(resolve(root, "THIRD-PARTY-NOTICES.txt"), notices);
 writeFileSync(resolve(root, "DoodleNest-Whiteboard.html"), html);
-// Keep the earlier filename as a compatibility alias for existing links.
-writeFileSync(resolve(root, "Inkflow.html"), html);
 writeFileSync(resolve(root, "dist/index.html"), html);
 
 // Ready for a GitHub Pages branch root, including repository subpaths. No
@@ -64,4 +62,3 @@ const portable = zipSync(
   { level: 9 },
 );
 writeFileSync(resolve(root, "DoodleNest-Whiteboard-Pages.zip"), portable);
-writeFileSync(resolve(root, "Inkflow-GitHub-Pages.zip"), portable);

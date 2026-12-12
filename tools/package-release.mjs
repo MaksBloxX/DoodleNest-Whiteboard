@@ -1,4 +1,4 @@
-// Build the single-repository bundle and its reusable release assets after npm run build.
+// Build one repository bundle and the release downloads after `npm run build`.
 import {
   readdirSync,
   readFileSync,
@@ -15,10 +15,8 @@ const fixed = [
   ".gitignore",
   "LICENSE",
   "README.md",
-  "GITHUB-SETUP.md",
   "THIRD-PARTY-NOTICES.txt",
   "DoodleNest-Whiteboard.html",
-  "Inkflow.html",
   "index.html",
   "package.json",
   "package-lock.json",
@@ -46,21 +44,9 @@ const source = zipSync(
   { level: 7 },
 );
 writeFileSync(resolve(root, "DoodleNest-Whiteboard-Source.zip"), source);
-writeFileSync(resolve(root, "Inkflow-Source.zip"), source); // legacy download alias
 
 const releaseDir = resolve(root, "release");
 mkdirSync(releaseDir, { recursive: true });
-const releaseGuide = [
-  "# DoodleNest Whiteboard release assets",
-  "",
-  "- `DoodleNest-Whiteboard.html` is the standalone offline app.",
-  "- `DoodleNest-Whiteboard-Pages.zip` is a root-ready static Pages deployment with `index.html` and notices.",
-  "- `DoodleNest-Whiteboard-Source.zip` is the source archive with a top-level project folder.",
-  "",
-  "To publish these as a GitHub Release, open the repository's Releases page, create a release/tag, and attach these files. The repository folder itself stays deployable from `docs/`; `website/` is for manual static-host uploads such as Vercel Drop.",
-  "",
-].join("\n");
-writeFileSync(resolve(releaseDir, "README.md"), releaseGuide);
 for (const name of [
   "DoodleNest-Whiteboard.html",
   "DoodleNest-Whiteboard-Pages.zip",
@@ -80,5 +66,5 @@ const complete = zipSync(
 );
 writeFileSync(resolve(root, "DoodleNest-Whiteboard-Complete.zip"), complete);
 console.log(
-  `Packed one repository ZIP (${completeFiles.length} files) with website/, docs/ and release/ included.`,
+  `Packaged ${completeFiles.length} files in one repository ZIP with website/, docs/ and release/.`,
 );
