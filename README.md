@@ -1,82 +1,101 @@
+<div align="center">
+
 # DoodleNest Whiteboard
 
-A lightweight, offline-friendly whiteboard and notebook for drawing, planning, and notes. It includes 42 editable templates, 48 reusable blocks, and 180 original vector icons—with Bengali text support.
+**A lightweight, offline-friendly whiteboard for drawing, planning, and collecting ideas.**
 
-**Live app:** <https://maksbloxx.github.io/DoodleNest-Whiteboard/> · **Report a bug or request a feature:** <https://github.com/MaksBloxX/DoodleNest-Whiteboard/issues/new>
+[![GitHub stars](https://img.shields.io/github/stars/MaksBloxX/DoodleNest-Whiteboard?style=social)](https://github.com/MaksBloxX/DoodleNest-Whiteboard/stargazers)
+[![Open the app](https://img.shields.io/badge/try_the_live_app-DoodleNest-7c5ce7)](https://maksbloxx.github.io/DoodleNest-Whiteboard/)
 
-## Features
+[Try the live app](https://maksbloxx.github.io/DoodleNest-Whiteboard/) · [Report a bug](https://github.com/MaksBloxX/DoodleNest-Whiteboard/issues/new) · [Suggest a feature](https://github.com/MaksBloxX/DoodleNest-Whiteboard/issues/new)
 
-- Draw and arrange shapes, arrows, handwriting, sticky notes, text, and images on a freeform canvas.
-- Create notebook pages and write private side notes for each page.
-- Start with 42 editable page templates or add 48 reusable blocks to a canvas.
-- Browse 180 original icons in nine selectable packs: Desktop & devices, Feelings, CCNA networking, Programming, Human poses, Cars & transport, People & roles, Apps & files, and Effects.
-- Select several icons at once, add editable labels, and connect them in selection order.
-- Switch the interface between English and বাংলা; the choice is remembered on this device. Canvas text remains editable in either language.
-- Search in English or Bengali; keep favorite and recently used icons.
-- Undo and redo edits, arrange connected objects, and export boards for sharing or printing.
+</div>
 
-## Save your work
+DoodleNest gives you a quick canvas for sketching, mapping ideas, and keeping notes—without an account or a complicated setup. Your notebook is saved in your browser on your device; it is **not cloud-synced**.
 
-DoodleNest automatically saves to the current browser profile on this device. This is local browser storage—not cloud sync. A different browser, device, or website address has separate storage.
+## What you can do
 
-For a portable backup, open the notebook menu and choose **Download backup**. This downloads an editable `.inkflow` notebook file with pages and notes. To restore it, choose **Import file**. Keep a backup before changing devices or moving from a local copy to the live website.
+- **Draw freely:** add shapes, arrows, text, handwriting, sticky notes, and images.
+- **Organize work:** create pages, keep private notes beside a page, and undo or redo changes.
+- **Start with a structure:** use **42 editable templates** or add **48 reusable blocks** to a canvas.
+- **Add visual ideas:** browse **180 original vector icons** across nine packs, then label, connect, and arrange them.
+- **Use your language:** switch the interface between **English and বাংলা** in Settings. The choice is remembered on your device; canvas text can be written in either language.
+- **Search and reuse:** search icons in English or Bengali, and keep favorites and recently used icons.
+- **Export your work:** save a notebook backup, or export a page as PNG, SVG, or PDF.
 
-## Export a PDF
+## Try it now
+
+Open the [live app](https://maksbloxx.github.io/DoodleNest-Whiteboard/) or download and open **`DoodleNest-Whiteboard.html`** from this repository in a modern browser. The standalone file includes the app and fonts; drawing does not require a server, account, API key, or CDN.
+
+### Saving and backups
+
+DoodleNest automatically saves to the current browser profile on this device. This is local browser storage—not cloud sync. Another browser, device, or website address has separate storage.
+
+To move or protect your work, use the notebook menu to **Download backup**. The `.inkflow` backup includes pages and notes. Use **Import file** to restore it.
+
+### Export a PDF
 
 1. Select **Export** in the top bar.
 2. Choose **PDF**.
-3. Set **Export area** to **Current page** or **All pages**.
-4. Choose **Download PDF**.
+3. Set the export area to **Current page** or **All pages**.
+4. Select **Download PDF**.
 
-The PDF has one print-ready sheet per canvas. Private side notes are not included. PNG and SVG exports are also available.
+PDFs have one print-ready sheet per canvas. Private page notes are not included. PNG and SVG exports are also available.
 
-## Run or deploy
+## Run locally
 
-### Open the app
+You need **Node.js 20 or newer** and npm.
 
-Use the [live app](https://maksbloxx.github.io/DoodleNest-Whiteboard/) or open `DoodleNest-Whiteboard.html` in a modern browser. The standalone file contains the app and fonts; drawing does not need a server, account, API key, or CDN.
-
-### GitHub Pages
-
-The repository's **`docs/`** folder contains the built site. In **Settings → Pages**, choose **Deploy from a branch**, branch **`main`**, folder **`/docs`**, then save. The published site should be <https://maksbloxx.github.io/DoodleNest-Whiteboard/>.
-
-### Other static hosts
-
-Upload the contents of **`website/`** to a static hosting service. For Vercel Drop, upload that folder; its root contains the ready-to-serve `index.html`.
-
-### Repository folders
-
-| Path       | Purpose                                                           |
-| ---------- | ----------------------------------------------------------------- |
-| `docs/`    | Built site used by GitHub Pages                                   |
-| `website/` | Static site folder for Vercel or another host                     |
-| `release/` | Standalone app, Pages ZIP, and source archive for GitHub Releases |
-| `src/`     | Editable app source                                               |
-| `tools/`   | Build and release packaging scripts                               |
-| `tests/`   | Browser regression checks                                         |
-
-The deploy folders are duplicates for two hosting methods; keep `docs/` for the current GitHub Pages setup. `website/` is only needed if you also want to deploy elsewhere. `src/`, `tools/`, and the root package files are needed to develop and rebuild the app. Third-party software and font licenses are listed in `THIRD-PARTY-NOTICES.txt`.
-
-## Development
-
-Requires Node.js 20+ and npm.
-
-```sh
+```bash
+git clone https://github.com/MaksBloxX/DoodleNest-Whiteboard.git
+cd DoodleNest-Whiteboard
 npm ci
 npm run dev
 ```
 
+Open the local URL printed by Vite in your terminal. The development server watches source files and reloads the app as you work.
+
 Useful commands:
 
-```sh
+```bash
 npm run check    # TypeScript check
-npm run build    # Rebuild the app and deploy folders
-npm run release  # Build a complete one-repository ZIP and release assets
+npm run build    # Build the standalone app and refresh docs/ and website/
+npm run release  # Build and package the full repository for a release
 ```
 
-Browser regressions (requires Python Playwright and Chromium):
+## Deploy with GitHub Pages
 
-```sh
+The repository is set up to publish the built site from **`main` → `/docs`**.
+
+1. Make your changes in `src/` (and related source files).
+2. From the repository folder, run:
+   ```bash
+   npm ci
+   npm run build
+   ```
+   This rebuilds `DoodleNest-Whiteboard.html`, `docs/`, and `website/`.
+3. Commit and push the changes, including the updated `docs/` folder, to the `main` branch.
+4. On GitHub, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **`main`** and **`/docs`**, then save.
+5. After GitHub Pages finishes publishing, open the site URL shown on the Pages settings screen. This project’s live site is <https://maksbloxx.github.io/DoodleNest-Whiteboard/>.
+
+For another static host, deploy the contents of **`website/`** instead. Its root contains the ready-to-serve `index.html`.
+
+## Project layout
+
+| Path | What it is for |
+| --- | --- |
+| `src/` | Editable React and TypeScript app source |
+| `docs/` | Built website published by GitHub Pages |
+| `website/` | Built site for other static hosts |
+| `release/` | Standalone build and release assets |
+| `tools/` | Build and packaging scripts |
+| `tests/` | Browser regression checks |
+
+## Checks
+
+Browser checks require Python Playwright and Chromium. Build first, then run:
+
+```bash
 python tests/quick_check.py
 python tests/library_check.py
 python tests/icon_check.py
@@ -84,10 +103,23 @@ python tests/language_check.py
 python tests/branding_check.py
 ```
 
-## GitHub About
+## Ideas and contributions
 
-**Description:**
+Have an idea that would make the board more useful? Open a [feature request](https://github.com/MaksBloxX/DoodleNest-Whiteboard/issues/new) or report a problem. A few possible directions for future improvements are:
 
-> A fast, offline-friendly browser whiteboard and notebook with 42 editable templates, 48 reusable blocks, 180 original vector icons, Bengali support, and image/document exports.
+- More starter templates and icon packs.
+- Additional export formats or print-layout controls.
+- More keyboard shortcuts and accessibility refinements.
+- Optional ways to move a notebook between devices.
 
-**Suggested topics:** `whiteboard`, `drawing`, `note-taking`, `canvas`, `whiteboard-app`, `vector-graphics`, `templates`, `icons`, `offline-first`, `github-pages`, `react`, `typescript`, `bengali`, `productivity`.
+These are suggestions, not promises or features that are already implemented. Contributions and thoughtful feedback are welcome.
+
+## Help the project grow
+
+If DoodleNest is useful to you, please consider giving the repository a **star** on GitHub. Stars help other people discover the project—thank you!
+
+[⭐ Star DoodleNest Whiteboard](https://github.com/MaksBloxX/DoodleNest-Whiteboard/stargazers)
+
+---
+
+**License and third-party notices:** See `THIRD-PARTY-NOTICES.txt` for third-party software and font notices.
