@@ -1,0 +1,365 @@
+import {
+  type Mark,
+  accent,
+  blue,
+  dark,
+  dot,
+  group,
+  icon,
+  ink,
+  lime,
+  line,
+  mint,
+  orange,
+  oval,
+  paper,
+  patch,
+  path,
+  pink,
+  purple,
+  rect,
+  red,
+  silver,
+  star,
+  teal,
+  white,
+  yellow,
+} from "./brush";
+
+const gold = "#ffcb91",
+  warm = "#e99b66",
+  clay = "#bc7755",
+  honey = "#99563d",
+  peach = "#ffd8b5";
+const brown = "#855039",
+  darkHair = "#453b52";
+const short = (c = darkHair) =>
+  path("M15 26V20Q13 6 31 6Q51 5 49 24L42 22L37 15Q32 21 21 21L18 27Z", c, 2);
+const fringe = (c = brown) =>
+  path("M14 24Q10 6 30 5Q52 3 50 27L46 27L43 18Q28 24 20 17L18 26Z", c, 2);
+function glasses() {
+  return [
+    rect(20, 23.6, 10, 8, 3, "none", 1.9),
+    rect(34, 23.6, 10, 8, 3, "none", 1.9),
+    line("M30 26H34", 2),
+  ];
+}
+function person(
+  id: string,
+  name: string,
+  tags: string,
+  fill: string,
+  skin: string,
+  hair: Mark[],
+  dec: Mark[] = [],
+  back: Mark[] = [],
+) {
+  return icon(id, name, tags, fill, () => [
+    ...back,
+    path("M7 59Q9 44 25 43H39Q55 44 57 59Z"),
+    path("M26 37V45Q32 53 38 45V37Z", skin, 1.9),
+    oval(17, 28, 4, 5, skin, 1.9),
+    oval(47, 28, 4, 5, skin, 1.9),
+    path("M17 23Q17 8 32 8Q47 8 47 23V29C46 47 18 47 17 29Z", skin, 2.2),
+    dot(25, 27.5, 1.64),
+    dot(39, 27.5, 1.64),
+    line("M28 34Q32 37 36 34", 1.8),
+    ...hair,
+    ...dec,
+  ]);
+}
+function smallPerson(
+  x: number,
+  y: number,
+  color: string,
+  skin: string,
+  scale = 1,
+) {
+  return group(
+    `translate(${x} ${y}) scale(${scale})`,
+    path("M-14 18Q-14 6 0 6Q14 6 14 18Z", color, 2),
+    dot(0, -1, 9.6, skin, 2),
+    dot(-3.7, -1, 1.2),
+    dot(3.7, -1, 1.2),
+    line("M-2 3Q0 4.6 2 3", 1.35),
+  );
+}
+export const people = [
+  icon(
+    "team",
+    "Team",
+    "group community colleagues persons friends office দল মানুষ গ্রুপ",
+    purple,
+    () => [
+      smallPerson(16, 23, blue, warm, 0.92),
+      smallPerson(48, 23, mint, clay, 0.92),
+      smallPerson(32, 34, accent, peach, 1.34),
+    ],
+  ),
+  person(
+    "student",
+    "Graduate",
+    "student school university graduation college পড়ুয়া শিক্ষার্থী ছাত্র ছাত্রী",
+    blue,
+    gold,
+    [
+      fringe(),
+      path("M17 11H47V21Q32 16 17 21Z", dark),
+      path("M4 11L32 3L60 11L32 17Z", accent, 2.2),
+      line("M54 13V25", 1.9),
+      rect(52, 24, 4.5, 9, 1.9, yellow, 1.55),
+    ],
+    [path("M22 44L32 51L42 44L37 58H27Z", white, 1.7)],
+  ),
+  person(
+    "doctor",
+    "Doctor",
+    "nurse health medical clinic ডাক্তার চিকিৎসক",
+    mint,
+    warm,
+    [short(brown)],
+    [
+      path("M23 43L32 57L41 43L50 47L53 59H11L14 47Z", white, 1.7),
+      line("M21 44Q13 54 24 54Q30 54 27 49M43 44V52", 1.8),
+      dot(43, 54, 3, accent, 1.65),
+      rect(22, 4, 20, 13, 3, white, 1.8),
+      line("M28 10H36M32 6V14", 2.8, red),
+    ],
+  ),
+  person(
+    "man",
+    "Man",
+    "adult man male guy shirt পুরুষ",
+    teal,
+    clay,
+    [short()],
+    [
+      path("M18 31L24 36Q32 40 40 36L46 31C44 49 20 49 18 31Z", darkHair, 1.4),
+      line("M26 47L31 52L38 47", 1.9),
+    ],
+  ),
+  person(
+    "woman",
+    "Woman",
+    "adult woman lady female long hair নারী মহিলা",
+    pink,
+    peach,
+    [fringe()],
+    [
+      dot(15, 33, 2.25, yellow, 1.6),
+      dot(49, 33, 2.25, yellow, 1.6),
+      line("M23 45Q32 58 41 45", 2.3, white),
+    ],
+    [rect(11, 6, 42, 46, 18, brown)],
+  ),
+  person(
+    "youngster",
+    "Boy",
+    "child kid school boy ছেলে শিশু",
+    yellow,
+    warm,
+    [
+      short(),
+      path("M14 20Q13 5 30 5Q47 4 49 17L40 19Z", accent, 2),
+      path("M16 18L48 16L56 20L36 22Z", blue, 1.8),
+    ],
+    [star(32, 53, 5.6, blue, 1.4)],
+  ),
+  person(
+    "girl",
+    "Girl",
+    "kid child school girl মেয়ে শিশু",
+    orange,
+    honey,
+    [
+      fringe(darkHair),
+      dot(16, 15, 4.3, pink, 1.6),
+      dot(48, 15, 4.3, pink, 1.6),
+    ],
+    [line("M22 45V58M42 45V58", 3.5, white)],
+    [dot(12, 14, 8, darkHair, 2), dot(52, 14, 8, darkHair, 2)],
+  ),
+  person(
+    "teacher",
+    "Teacher",
+    "educator class professor lecturer শিক্ষক শিক্ষিকা",
+    purple,
+    gold,
+    [fringe(darkHair), ...glasses()],
+    [
+      path("M26 44L32 50L38 44L44 45L39 54L32 50L25 54L20 45Z", white, 1.6),
+      group(
+        "rotate(12 50 48)",
+        rect(42, 39, 15, 20, 2, pink, 1.75),
+        line("M45 43H54M45 47H52", 1.5),
+      ),
+    ],
+    [dot(38, 12, 9, darkHair, 2)],
+  ),
+  person(
+    "builder",
+    "Engineer",
+    "construction worker labor builder architect ইঞ্জিনিয়ার শ্রমিক",
+    yellow,
+    clay,
+    [
+      short(),
+      path("M13 20Q15 5 32 5Q49 5 51 20Z", accent),
+      line("M28 6V15M36 6V15", 1.8),
+      rect(10, 17, 44, 6, 3, accent, 1.95),
+    ],
+    [
+      line("M18 47L20 58M46 47L44 58", 5, orange),
+      line("M18 47L20 58M46 47L44 58", 1.6, white),
+    ],
+  ),
+  person(
+    "artist",
+    "Artist",
+    "drawing painter designer creative art শিল্পী",
+    pink,
+    peach,
+    [fringe(), path("M13 18C1 4 48 -3 50 15Z", accent, 2)],
+    [
+      group(
+        "rotate(19 51 44)",
+        rect(47, 38, 5, 22, 2, yellow, 1.8),
+        path("M47 39C41 35 49 30 51 28Q57 35 52 39Z", blue, 1.7),
+      ),
+    ],
+    [rect(10, 10, 44, 37, 15, brown)],
+  ),
+  person(
+    "dev",
+    "Developer",
+    "coder programmer software engineer computer ডেভেলপার প্রোগ্রামার",
+    blue,
+    gold,
+    [short(), ...glasses()],
+    [
+      path("M13 42H51L49 60H15Z", silver, 2),
+      line("M28 48L24 51L28 54M36 48L40 51L36 54M33 47L31 55", 1.7),
+    ],
+  ),
+  person(
+    "support",
+    "Support",
+    "agent headset help customer service হেল্প সাপোর্ট",
+    mint,
+    warm,
+    [
+      fringe(darkHair),
+      line("M12 24C12 -2 52 -2 52 24", 3.1),
+      rect(9, 22, 8, 14, 4, accent, 1.85),
+      rect(47, 22, 8, 14, 4, accent, 1.85),
+      line("M51 35Q49 40 39 39", 1.9),
+      dot(39, 39, 2.4, ink),
+    ],
+  ),
+  person(
+    "chef",
+    "Chef",
+    "cook cooking restaurant রাঁধুনি বাবুর্চি",
+    red,
+    peach,
+    [
+      short(brown),
+      path(
+        "M17 20L16 16C2 15 10 1 21 7Q31 -2 42 7C55 1 61 15 48 16L47 20Z",
+        white,
+        2,
+      ),
+      line("M23 18V13M31 18V10M39 18V13", 1.65),
+    ],
+    [
+      path("M19 46L32 53L45 46L41 59H23Z", white, 1.75),
+      dot(28, 55, 1.25),
+      dot(36, 55, 1.25),
+    ],
+  ),
+  person(
+    "farmer",
+    "Farmer",
+    "agriculture rural farm কৃষক",
+    lime,
+    clay,
+    [
+      short(brown),
+      path(
+        "M12 18L19 7L31 9L44 7L52 18L60 15Q60 24 32 21Q4 24 4 15Z",
+        yellow,
+        2,
+      ),
+      line("M18 15H46", 2.6, brown),
+    ],
+    [
+      line("M20 46L22 57M44 46L42 57", 4.6, dark),
+      rect(19, 52, 26, 7, 1.8, blue, 1.65),
+    ],
+  ),
+  person(
+    "scientist",
+    "Scientist",
+    "research lab researcher scientist বিজ্ঞানী",
+    teal,
+    peach,
+    [
+      path(
+        "M13 24L8 15L15 14L13 7L24 9L28 3L33 8L43 4L44 10L55 11L49 21L46 24L41 17L22 19L17 25Z",
+        paper,
+        2,
+      ),
+      ...glasses(),
+    ],
+    [
+      path(
+        "M45 39H53L52 47L59 57Q59 60 56 60H42Q38 60 39 57L46 47Z",
+        white,
+        1.8,
+      ),
+      patch("M45 51H53L57 58H41Z", purple),
+      dot(48, 54, 1, white),
+    ],
+  ),
+  person(
+    "hijab",
+    "Headscarf",
+    "hijab woman scarf student নারী হিজাব",
+    purple,
+    warm,
+    [
+      path(
+        "M8 44L13 18Q16 3 32 3Q48 3 51 18L56 44L32 57Z M18 23Q16 41 32 42Q48 41 46 22L34 14Q28 20 18 23Z",
+        accent,
+        2.15,
+      ),
+      line("M24 46L39 51", 2, white),
+    ],
+    [dot(45, 43, 2.9, yellow, 1.5)],
+  ),
+  icon(
+    "family",
+    "Family",
+    "parents child people home পরিবার বাবা মা",
+    orange,
+    () => [
+      smallPerson(17, 22, blue, warm, 1),
+      smallPerson(47, 22, pink, clay, 1),
+      smallPerson(32, 43, accent, gold, 0.9),
+    ],
+  ),
+  icon(
+    "talking",
+    "Conversation",
+    "people chat users meet discussion দুইজন আলোচনা",
+    mint,
+    () => [
+      smallPerson(17, 41, purple, clay, 0.97),
+      smallPerson(47, 41, accent, peach, 0.97),
+      path("M13 6H51V22H36L27 29V22H13Z", white, 2.1),
+      dot(23, 14, 2),
+      dot(32, 14, 2),
+      dot(41, 14, 2),
+    ],
+  ),
+];
