@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import "./fonts";
 import "./style.css";
 import { init } from "./startup";
@@ -10,6 +10,7 @@ import { set, useApp } from "./store";
 import { Dialogs } from "./Dialogs";
 import { Menus } from "./Menus";
 import { useCommands } from "./commands";
+import { localized, observeLanguage, useLanguage } from "./i18n";
 import "./panels.css";
 import "./library/library.css";
 import "./icons/icons.css";
@@ -18,12 +19,20 @@ function App() {
   const sidebar = useApp((s) => s.sidebar),
     notes = useApp((s) => s.notes),
     focus = useApp((s) => s.focus);
-  const name = useApp((s) => s.book.name);
+  const name = useApp((s) => s.book.name),
+    language = useLanguage(),
+    appRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    document.documentElement.lang = language;
+    const root = appRef.current;
+    if (!root) return;
+    return observeLanguage(root, language);
+  }, [language]);
   useEffect(() => {
-    document.title = `${name} — DoodleNest Whiteboard`;
-  }, [name]);
+    document.title = localized(`${name} — DoodleNest Whiteboard`, language);
+  }, [name, language]);
   return (
-    <div className={"app" + (focus ? " focus" : "")}>
+    <div ref={appRef} className={"app" + (focus ? " focus" : "")}>
       <Header />
       <div className="layout">
         {(sidebar || notes) && (

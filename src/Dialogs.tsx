@@ -59,6 +59,7 @@ import {
   copyPNG,
 } from "./output";
 import { askImport, shareURL } from "./imports";
+import { setLanguage, useLanguage } from "./i18n";
 
 function Head({
   title,
@@ -206,11 +207,19 @@ function Preference({
 }
 function Settings() {
   const prefs = useApp((s) => s.book.prefs),
-    saved = useApp((s) => s.saved);
+    saved = useApp((s) => s.saved),
+    language = useLanguage();
   return (
     <>
       <Head title="Settings" />
       <div className="settings-area">
+        <section className="language-setting">
+          <div><h3>Language</h3><p>Choose app display language.</p></div>
+          <div className="segmented" role="group" aria-label="Language">
+            <button className={language === "en" ? "picked" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>English</button>
+            <button className={language === "bn" ? "picked" : ""} aria-pressed={language === "bn"} onClick={() => setLanguage("bn")}>বাংলা</button>
+          </div>
+        </section>
         <h3>Default background for new pages</h3>
         <GridChoices
           value={prefs.grid}

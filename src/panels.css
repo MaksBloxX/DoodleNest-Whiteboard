@@ -1,4 +1,10 @@
 /* Anchored controls */
+.language-setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.language-setting h3 { margin: 0 0 3px; }
+.language-setting p { margin: 0; color: var(--muted); font-size: 12px; }
+.language-setting .segmented { flex: 0 0 auto; }
+.language-setting button { min-width: 78px; }
+
 .popup {
   position: fixed;
   z-index: 25;
