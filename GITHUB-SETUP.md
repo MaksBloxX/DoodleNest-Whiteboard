@@ -2,7 +2,7 @@
 
 Repository: [MaksBloxX/DoodleNest-Whiteboard](https://github.com/MaksBloxX/DoodleNest-Whiteboard)
 
-The repository name is already set to **DoodleNest-Whiteboard**. Use the following copy-ready description and topics under **Settings → General → About**. This workspace cannot directly save GitHub repository settings; the repository owner must paste these fields into GitHub.
+The repository name is already set to **DoodleNest-Whiteboard**. Update its About box under [Settings → General](https://github.com/MaksBloxX/DoodleNest-Whiteboard/settings): paste the description and add the topics listed below. Keep the repository's `README.md`; do not remove it when uploading release assets.
 
 ## About description
 
@@ -43,6 +43,6 @@ Issues are already available for this repository. Visitors need to sign in to Gi
 
 ## Publish GitHub Pages from this source repository
 
-Extract `DoodleNest-Whiteboard-Complete.zip` and upload its contents into the existing repository root. It is one project layout: source files at root, `website/` for manual static hosts, `docs/` for GitHub Pages, and `release/` for downloadable release files. Keep the same single GitHub repository. In **Settings → Pages**, select **Deploy from a branch → main → /docs → Save**. Confirm the live URL on that Settings page after deployment.
+Extract `DoodleNest-Whiteboard-Complete.zip` and upload its contents into the existing repository root. It is one project layout: source files at root, `website/` for manual static hosts, `docs/` for GitHub Pages, and `release/` for downloadable release files. Keep the same single GitHub repository. Open [Settings → Pages](https://github.com/MaksBloxX/DoodleNest-Whiteboard/settings/pages), then select **Build and deployment → Deploy from a branch → main → /docs → Save**. The `docs/index.html` file is already in this repo. Confirm the live URL on that page after deployment; normally it is `https://maksbloxx.github.io/DoodleNest-Whiteboard/`.
 
 For a static-only alternative, extract `DoodleNest-Whiteboard-Pages.zip` and upload its root files; then select **main → /(root)**. That is not needed when using the complete one-repository archive.
