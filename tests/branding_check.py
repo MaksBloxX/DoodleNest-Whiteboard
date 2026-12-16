@@ -9,6 +9,7 @@ with sync_playwright() as pw:
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto((ROOT / "DoodleNest-Whiteboard.html").as_uri())
+    page.wait_for_function("document.title === 'My Notebook — DoodleNest Whiteboard'")
     assert page.title() == "My Notebook — DoodleNest Whiteboard"
     assert page.get_by_text("DoodleNest", exact=True).count() == 1
     page.keyboard.press("?")
@@ -23,5 +24,5 @@ with sync_playwright() as pw:
 html = (ROOT / "website/index.html").read_text()
 assert "DoodleNest Whiteboard — Draw, plan & take notes" in html
 assert "github.com/MaksBloxX/DoodleNest-Whiteboard/issues/new" in html
-assert "Suggested topics" in (ROOT / "README.md").read_text()
+assert "possible directions" in (ROOT / "README.md").read_text()
 print("DoodleNest brand and GitHub issue reporting link passed.")
