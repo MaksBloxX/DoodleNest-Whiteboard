@@ -121,7 +121,22 @@ function Sticky({ it }: { it: Item }) {
   const taped = it.decor === 'tape' || it.decor === 'tapedSmile'
   return (
     <>
-      <g style={{ filter: 'drop-shadow(0px 3.5px 4px rgba(39,32,12,0.14))' }}>
+      <g>
+        {/* Layered translucent copies fake a soft shadow. A CSS filter here made some
+            phone GPUs paint black boxes while the canvas was zooming. */}
+        {[
+          [4.5, 0.05],
+          [3.5, 0.06],
+          [2.2, 0.07],
+        ].map(([dy, o]) => (
+          <path
+            key={dy}
+            transform={`translate(0 ${dy})`}
+            d={taped ? `M0 .8L${w} 0V${h}Q${w * 0.55} ${h - 2} 0 ${h}Z` : `M0 0H${w}V${h - f}L${w - f} ${h}H0Z`}
+            fill="#27200c"
+            opacity={o}
+          />
+        ))}
         <path
           d={taped ? `M0 .8L${w} 0V${h}Q${w * 0.55} ${h - 2} 0 ${h}Z` : `M0 0H${w}V${h - f}L${w - f} ${h}H0Z`}
           fill={it.fill === 'transparent' ? '#ffec93' : it.fill}

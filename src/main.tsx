@@ -53,4 +53,15 @@ function App() {
     </div>
   );
 }
+// iOS Safari ignores user-scalable=no. Cancel its page-zoom gestures so a two-finger
+// pinch only zooms the canvas, never the whole page.
+for (const type of ["gesturestart", "gesturechange", "gestureend"])
+  document.addEventListener(type, (e) => e.preventDefault());
+document.addEventListener(
+  "touchmove",
+  (e) => {
+    if (e.touches.length > 1) e.preventDefault();
+  },
+  { passive: false },
+);
 init().then(() => createRoot(document.getElementById("root")!).render(<App />));

@@ -34,6 +34,17 @@ body,
   overflow: hidden;
   overscroll-behavior: none;
 }
+/* The canvas handles its own pinch zoom. Stop the browser from zooming the whole
+   page (which exposes the dark area outside it) and keep the page light even when a
+   phone browser tries to force dark mode. Panels may still scroll. */
+html {
+  color-scheme: light;
+  background: #fff;
+}
+html,
+body {
+  touch-action: pan-x pan-y;
+}
 body {
   line-height: 1.45;
   letter-spacing: -0.012em;
