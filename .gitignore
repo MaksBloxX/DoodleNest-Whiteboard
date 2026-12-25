@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+/DoodleNest-Whiteboard-Pages.zip
+/DoodleNest-Whiteboard-Source.zip
+/DoodleNest-Whiteboard-Complete.zip
+__pycache__/
